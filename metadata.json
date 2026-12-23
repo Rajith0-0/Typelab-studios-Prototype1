@@ -1,0 +1,6 @@
+{
+  "name": "Keyflow",
+  "description": "An ultra-smooth, offline-ready typing speed studio featuring custom grainy gradient typography themes, tactile audio synthesis, live spline telemetry, and keystroke replay.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

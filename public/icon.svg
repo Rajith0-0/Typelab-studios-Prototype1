@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="cyanGlow" cx="18%" cy="14%" r="72%">
+      <stop offset="0%" stop-color="#19d4d6" />
+      <stop offset="55%" stop-color="#0b4652" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#06080a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="amberGlow" cx="88%" cy="22%" r="65%">
+      <stop offset="0%" stop-color="#d99a32" />
+      <stop offset="55%" stop-color="#5c390c" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#06080a" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="rounded">
+      <rect width="512" height="512" rx="112" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#rounded)">
+    <rect width="512" height="512" fill="#06080a" />
+    <rect width="512" height="512" fill="url(#cyanGlow)" />
+    <rect width="512" height="512" fill="url(#amberGlow)" />
+    <!-- Geometric Keyflow Mark: precision K + vertical caret -->
+    <rect x="148" y="136" width="38" height="240" rx="19" fill="#f5f7f7" />
+    <path d="M294 146L196 256L302 366" stroke="#f5f7f7" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="342" y="152" width="24" height="208" rx="12" fill="#2ee6d6" />
+  </g>
+</svg>

@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --kf-bg: #050708;
+    --kf-surface: rgba(14, 18, 22, 0.52);
+    --kf-surface-strong: rgba(12, 16, 20, 0.84);
+    --kf-border: rgba(255, 255, 255, 0.11);
+    --kf-text: #f3f6f7;
+    --kf-text-typed: #f3f6f7;
+    --kf-text-untyped: rgba(243, 246, 247, 0.36);
+    --kf-muted: rgba(226, 234, 236, 0.62);
+    --kf-accent: #2ee6d6;
+    --kf-accent-secondary: #f2be54;
+    --kf-accent-ink: #041616;
+    --kf-error: #ff5f6d;
+    --kf-error-extra: #ff9f43;
+    --kf-chart-wpm: #f2be54;
+    --kf-chart-raw: rgba(243, 246, 247, 0.42);
+    --kf-caret: #2ee6d6;
+    --kf-font-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
+    --kf-font-ui: 'Plus Jakarta Sans', sans-serif;
+    --kf-font-mono: 'JetBrains Mono', monospace;
+    --kf-font-typing: 'JetBrains Mono', monospace;
+    --kf-grain-opacity: 0.22;
+    --kf-caret-duration: 75ms;
+  }
+
+  html,
+  body {
+    height: 100%;
+    background-color: var(--kf-bg);
+    color: var(--kf-text);
+    font-family: var(--kf-font-ui);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    text-rendering: optimizeSpeed;
+  }
+
+  #root {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--kf-accent) 28%, transparent);
+    color: var(--kf-text);
+  }
+}
+
+.font-display-kf {
+  font-family: var(--kf-font-display);
+}
+
+.font-ui-kf {
+  font-family: var(--kf-font-ui);
+}
+
+.font-mono-kf {
+  font-family: var(--kf-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-typing-kf {
+  font-family: var(--kf-font-typing);
+}
+
+/* Zero-layout-reflow compositor-only mesh drift */
+@keyframes meshDriftA {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+  }
+}
+
+@keyframes meshDriftB {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-5%, 4%, 0) scale(0.96);
+  }
+}
+
+@keyframes caretPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes charPop {
+  from {
+    opacity: 0.6;
+    transform: translate3d(0, 2px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drawPath {
+  from {
+    stroke-dashoffset: var(--path-length, 1600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-3px, 0, 0); }
+  75% { transform: translate3d(3px, 0, 0); }
+}
+
+.kf-mesh-a {
+  animation: meshDriftA 18s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+.kf-mesh-b {
+  animation: meshDriftB 22s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+.kf-caret-blink {
+  animation: caretPulse 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.kf-caret-bar {
+  will-change: transform;
+  contain: layout style;
+}
+
+.kf-view-enter {
+  animation: viewEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kf-char-pop {
+  animation: charPop 95ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kf-word-shake {
+  animation: errorShake 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kf-draw-path {
+  stroke-dasharray: var(--path-length, 1600);
+  stroke-dashoffset: 0;
+  animation: drawPath 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Tactile fine SVG film grain overlay (pure static GPU layer, zero lag) */
+.kf-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Smooth crisp focus ring */
+.kf-focus:focus-visible {
+  outline: 2px solid var(--kf-accent);
+  outline-offset: 2px;
+}
+
+/* Custom thin scrollbars matching active theme */
+.kf-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.kf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.kf-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--kf-text) 18%, transparent);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kf-mesh-a,
+  .kf-mesh-b,
+  .kf-caret-blink,
+  .kf-view-enter,
+  .kf-char-pop,
+  .kf-draw-path,
+  .kf-word-shake {
+    animation: none !important;
+  }
+}
+
+/* Safe area padding for standalone mobile PWAs */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
